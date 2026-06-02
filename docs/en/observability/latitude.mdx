@@ -34,6 +34,9 @@ os.environ["LATITUDE_PROJECT"] = "your-project-slug"
 
 # Your OpenAI key (or whichever model provider your crew uses)
 os.environ["OPENAI_API_KEY"] = "sk-proj-..."
+
+# Your Serper key, used by SerperDevTool in the example below
+os.environ["SERPER_API_KEY"] = "your-serper-api-key"
 ```
 
 ### Step 3: Initialize OpenTelemetry with Latitude
@@ -105,7 +108,7 @@ writer = Agent(
 
 # Create tasks for your agents
 task1 = Task(
-    description="""Conduct a comprehensive analysis of the latest advancements in AI in 2024.
+    description="""Conduct a comprehensive analysis of recent advancements in AI.
     Identify key trends, breakthrough technologies, and potential industry impacts.""",
     expected_output="Full analysis report in bullet points",
     agent=researcher,
