@@ -218,6 +218,15 @@ class AgentExecutor(Flow[AgentExecutorState], BaseAgentExecutor):
     _step_executor: Any = PrivateAttr(default=None)
     _planner_observer: PlannerObserver | None = PrivateAttr(default=None)
 
+    @property
+    def ask_for_human_input(self) -> bool:
+        """Expose human input flag for ExecutorContext compatibility."""
+        return self.state.ask_for_human_input
+
+    @ask_for_human_input.setter
+    def ask_for_human_input(self, value: bool) -> None:
+        self.state.ask_for_human_input = value
+
     @model_validator(mode="after")
     def _setup_executor(self) -> Self:
         """Configure executor after Pydantic field initialization."""
